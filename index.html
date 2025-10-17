@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{Nombre_Agencia}} · {{Slogan}} | Automatización y Agentes de IA para Empresas</title>
+  <meta name="description" content="Agencia de IA para empresas: automatización de procesos, asistentes conversacionales, integración con CRM/ERP y analítica avanzada. Agenda un diagnóstico y acelera tus resultados." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{Nombre_Agencia}} · Automatización con IA" />
+  <meta property="og:description" content="Implementamos automatizaciones, agentes de IA y analítica para que tu empresa reduzca tiempos y aumente ingresos." />
+  <meta property="og:url" content="https://www.ejemplo.com" />
+  <meta property="og:image" content="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'></svg>" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{Nombre_Agencia}} · Automatización con IA" />
+  <meta name="twitter:description" content="Automatizamos procesos con IA para escalar tu operación y ventas." />
+  <meta name="twitter:image" content="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'></svg>" />
+
+  <style>
+    /* ======== Diseño base (Mobile-first) ======== */
+    :root{
+      --bg: #0b1020;
+      --bg-soft:#0f152b;
+      --card:#0f172a;
+      --text:#e6eefc;
+      --muted:#9fb3d9;
+      --brand:#4f8cff;
+      --brand-2:#19c37d;
+      --line:#223055;
+      --shadow: 0 8px 24px rgba(0,0,0,.35);
+      --radius: 16px;
+      --focus: 0 0 0 3px rgba(79,140,255,.5);
+    }
+    :root.light{
+      --bg:#f7f9fc;
+      --bg-soft:#ffffff;
+      --card:#ffffff;
+      --text:#0b1020;
+      --muted:#4e5d7a;
+      --brand:#1f50ff;
+      --brand-2:#16a34a;
+      --line:#e6ecf7;
+      --shadow: 0 8px 20px rgba(13,38,76,.08);
+      --focus: 0 0 0 3px rgba(31,80,255,.25);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color:var(--text); line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:.85rem 1.1rem; border-radius:12px; background:var(--brand); color:#fff; border:1px solid transparent; box-shadow: var(--shadow); font-weight:600}
+    .btn:hover{filter:brightness(.95)}
+    .btn.secondary{background:transparent; color:var(--text); border-color:var(--line)}
+    .btn.ghost{background:transparent; border-color:transparent; color:var(--text)}
+    .badge{display:inline-flex; align-items:center; gap:.4rem; font-size:.78rem; color:var(--brand-2); background:rgba(25,195,125,.12); padding:.3rem .6rem; border:1px solid rgba(25,195,125,.25); border-radius:999px}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .grid{display:grid; gap:1rem}
+    .grid-2{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    @media(min-width:800px){ .grid-2{grid-template-columns:repeat(2,1fr)} .grid-3{grid-template-columns:repeat(3,1fr)} }
+
+    /* ======== Navbar ======== */
+    header.nav{
+      position:sticky; top:0; z-index:1000; backdrop-filter: saturate(180%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 85%, transparent);
+      border-bottom:1px solid var(--line)
+    }
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:.75rem 0}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:.2px}
+    .brand svg{width:28px; height:28px}
+    nav ul{list-style:none; display:flex; gap:.9rem; padding:0; margin:0}
+    .nav-actions{display:flex; gap:.6rem; align-items:center}
+    .menu-btn{display:inline-flex; border:1px solid var(--line); border-radius:10px; padding:.5rem}
+    #mobileMenu{display:none; padding:.75rem 0}
+    #mobileMenu.open{display:block}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+    /* ======== Hero ======== */
+    section.hero{padding: 3rem 0 2rem; background: linear-gradient(180deg, color-mix(in oklab, var(--bg) 88%, transparent) 0%, var(--bg) 100%)}
+    .hero .headline{font-size: clamp(1.6rem, 3vw + 1rem, 3rem); line-height:1.15; letter-spacing:-.02em; margin:0 0 .5rem}
+    .hero .sub{color:var(--muted); max-width:60ch}
+    .hero-cta{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem}
+
+    /* ======== Sections ======== */
+    section{padding:2.5rem 0}
+    section h2{font-size: clamp(1.25rem, 1.4rem + .5vw, 2rem); margin:0 0 1rem}
+    .muted{color:var(--muted)}
+    .divider{height:1px; background:var(--line); margin:2rem 0}
+
+    /* ======== Cards & Lists ======== */
+    .item{padding:1rem}
+    .item h3{margin:.2rem 0 .4rem; font-size:1.05rem}
+    .icon{width:22px; height:22px}
+    .check{width:18px; height:18px; flex:0 0 18px}
+    .list{display:grid; gap:.5rem; padding:0; margin:0; list-style:none}
+    .list li{display:flex; gap:.6rem; align-items:flex-start; color:var(--text)}
+
+    /* ======== Plans ======== */
+    .plans{overflow:auto}
+    .plan{padding:1.2rem}
+    .price{font-size:1.8rem; font-weight:800}
+    .plan .muted{font-size:.9rem}
+    .plan.highlight{outline:2px solid var(--brand); box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand) 10%, transparent)}
+
+    /* ======== FAQ ======== */
+    .accordion button{
+      width:100%; text-align:left; background:transparent; border:0; color:inherit; padding:1rem; font-weight:600; display:flex; justify-content:space-between; align-items:center
+    }
+    .accordion button:focus{outline:none; box-shadow:var(--focus); border-radius:12px}
+    .accordion .panel{max-height:0; overflow:hidden; transition:max-height .35s ease}
+    .accordion .panel.open{max-height:360px}
+    .accordion .qa{border:1px solid var(--line); border-radius:14px; background:var(--card)}
+
+    /* ======== Form ======== */
+    form{display:grid; gap:.8rem}
+    .field{display:grid; gap:.35rem}
+    label{font-weight:600}
+    input, select, textarea{
+      background:var(--bg-soft); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:.8rem; width:100%
+    }
+    input:focus, select:focus, textarea:focus{outline:none; box-shadow:var(--focus)}
+    .error{color:#ff6961; font-size:.86rem}
+    .hint{color:var(--muted); font-size:.86rem}
+
+    /* ======== Footer & Toast ======== */
+    footer{border-top:1px solid var(--line); background:color-mix(in oklab, var(--bg) 94%, transparent); padding:1.2rem 0}
+    .tiny{font-size:.85rem}
+    .toast{
+      position:fixed; right:1rem; bottom:1rem; background:var(--card); color:var(--text);
+      border:1px solid var(--line); border-radius:12px; padding:.8rem 1rem; box-shadow:var(--shadow); opacity:0; transform:translateY(8px);
+      transition: all .25s ease; z-index: 1200
+    }
+    .toast.show{opacity:1; transform:translateY(0)}
+    .cookies{position:fixed; left:1rem; right:1rem; bottom:1rem; z-index:1100}
+
+    /* ======== Accessibility extras ======== */
+    :focus-visible{outline:none; box-shadow:var(--focus)}
+  </style>
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"{{Nombre_Agencia}}",
+    "url":"https://www.ejemplo.com",
+    "email":"{{Email}}",
+    "logo":"https://www.ejemplo.com/logo.png",
+    "sameAs":["{{LinkedIn_URL}}"]
+  }
+  </script>
+  <!-- JSON-LD: WebSite -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"{{Nombre_Agencia}}",
+    "url":"https://www.ejemplo.com",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://www.ejemplo.com/?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  }
+  </script>
+  <!-- JSON-LD: Service -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Service",
+    "serviceType":"Automatización con IA y Agentes",
+    "provider":{"@type":"Organization","name":"{{Nombre_Agencia}}"}
+  }
+  </script>
+</head>
+<body>
+  <!-- ======== Navbar ======== -->
+  <header class="nav" role="banner">
+    <div class="container">
+      <div class="nav-wrap">
+        <a class="brand" href="#inicio" aria-label="{{Nombre_Agencia}}">
+          <!-- Logotipo minimal (inline SVG) -->
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 12h10" stroke="currentColor" stroke-width="2" />
+            <path d="M12 7v10" stroke="currentColor" stroke-width="2" />
+          </svg>
+          <span>{{Nombre_Agencia}}</span>
+        </a>
+        <nav aria-label="Principal" class="hide-mobile">
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#como">Cómo funciona</a></li>
+            <li><a href="#casos">Casos</a></li>
+            <li><a href="#planes">Planes</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button id="themeToggle" class="btn ghost" aria-label="Cambiar tema" title="Cambiar tema">
+            <!-- luna/sol -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9 7.5 7.5 0 0 1-9-9Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <a class="btn" href="{{WhatsApp_URL}}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">WhatsApp</a>
+          <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobileMenu" role="dialog" aria-label="Menú móvil">
+        <nav>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#como">Cómo funciona</a></li>
+            <li><a href="#casos">Casos</a></li>
+            <li><a href="#planes">Planes</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li style="margin-top:.5rem"><a class="btn" href="{{Calendly_URL}}" target="_blank" rel="noopener">Agenda diagnóstico</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== Hero ======== -->
+  <main id="inicio">
+    <section class="hero">
+      <div class="container grid grid-2">
+        <div class="card" style="padding:1.2rem">
+          <span class="badge" aria-label="Slogan">{{Slogan}}</span>
+          <h1 class="headline">Automatización y Agentes de IA que <u>reducen tiempos</u> y <u>aumentan ingresos</u>.</h1>
+          <p class="sub">Implementamos soluciones de IA listas para negocio: chatbots y agentes, integración con CRM/ERP, RPA ligera y analítica accionable. Respuesta en &lt; 24h y enfoque en KPI.</p>
+          <div class="hero-cta">
+            <a class="btn" href="{{Calendly_URL}}" target="_blank" rel="noopener">Agenda diagnóstico</a>
+            <a class="btn secondary" href="{{WhatsApp_URL}}" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+          </div>
+          <ul class="list" style="margin-top:1rem">
+            <li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <span><strong>30–60%</strong> menos tiempo en tareas repetitivas</span></li>
+            <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <span><strong>2–3x</strong> más MQLs con asistentes 24/7</span></li>
+            <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <span>Integrado con <strong>HubSpot, Slack, WhatsApp, Sheets</strong></span></li>
+          </ul>
+        </div>
+        <div class="card" style="padding:1rem; display:grid; place-items:center; min-height:320px">
+          <!-- Ilustración IA (SVG abstracto) -->
+          <svg role="img" aria-label="Automatización con IA" viewBox="0 0 320 240" width="100%" height="auto">
+            <rect x="10" y="10" width="300" height="220" rx="16" fill="none" stroke="currentColor" opacity=".35"/>
+            <g>
+              <circle cx="90" cy="80" r="28" fill="none" stroke="currentColor"/>
+              <rect x="150" y="60" width="120" height="40" rx="8" fill="none" stroke="currentColor"/>
+              <path d="M118 80h30M210 100v30M210 130h-70" stroke="currentColor"/>
+              <circle cx="210" cy="100" r="6" fill="currentColor"/>
+              <circle cx="140" cy="130" r="6" fill="currentColor"/>
+            </g>
+          </svg>
+          <p class="muted tiny" style="text-align:center; max-width:40ch">Arquitecturas de agentes, flujos y conectores orquestados para resultados medibles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Servicios ======== -->
+    <section id="servicios">
+      <div class="container">
+        <h2>Servicios de automatización y agentes de IA</h2>
+        <p class="muted">Implementaciones rápidas, integradas a tus herramientas y con foco en ROI.</p>
+        <div class="grid grid-3">
+          <article class="card item">
+            <div class="badge">Chatbots & Agents</div>
+            <h3>Asistentes conversacionales 24/7</h3>
+            <p>Atiende leads y clientes en WhatsApp, web y redes. Entrenado con tus FAQs, políticas y catálogo.</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Enrutamiento a equipos</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Handoff humano</li>
+            </ul>
+          </article>
+          <article class="card item">
+            <div class="badge">Automatización</div>
+            <h3>RPA ligera y flujos</h3>
+            <p>Automatiza tareas de backoffice (pedidos, conciliación, reportes) con disparadores y acciones.</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Zapier/Make</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Webhooks & APIs</li>
+            </ul>
+          </article>
+          <article class="card item">
+            <div class="badge">Integración</div>
+            <h3>CRM / ERP + IA</h3>
+            <p>Conecta IA con HubSpot, Salesforce, SAP, correo y data warehouse para cerrar el loop de datos.</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Enriquecimiento de leads</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Score predictivo</li>
+            </ul>
+          </article>
+          <article class="card item">
+            <div class="badge">Analítica</div>
+            <h3>Insights y reporting</h3>
+            <p>Tableros automáticos con métricas clave y alertas proactivas para decisiones rápidas.</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> KPI en tiempo real</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Alertas por correo/Slack</li>
+            </ul>
+          </article>
+          <article class="card item">
+            <div class="badge">Capacitación</div>
+            <h3>Enablement de equipos</h3>
+            <p>Entrenamos a tus áreas para operar y escalar las soluciones de IA con buenas prácticas.</p>
+          </article>
+          <article class="card item">
+            <div class="badge">Compliance</div>
+            <h3>Privacidad y seguridad</h3>
+            <p>Lineamientos de uso responsable de IA, encriptación y control de acceso por roles.</p>
+          </article>
+        </div>
+
+        <div class="divider"></div>
+        <!-- Integraciones -->
+        <div class="card" style="padding:1rem">
+          <h3>Integraciones listas</h3>
+          <p class="muted">Conecta IA a tu stack en pocas horas.</p>
+          <div class="grid grid-3" style="align-items:center">
+            <div class="item" aria-label="HubSpot">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none"/></svg> HubSpot
+            </div>
+            <div class="item" aria-label="Slack">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" fill="none"/></svg> Slack
+            </div>
+            <div class="item" aria-label="WhatsApp">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.3L3 21l4.8-1.1A9 9 0 1 0 12 3Z" stroke="currentColor" fill="none"/></svg> WhatsApp
+            </div>
+            <div class="item" aria-label="Google Sheets">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3z" stroke="currentColor" fill="none"/></svg> Sheets
+            </div>
+            <div class="item" aria-label="Zapier">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6 6l12 12M18 6 6 18" stroke="currentColor" fill="none"/></svg> Zapier
+            </div>
+            <div class="item" aria-label="Make">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3" stroke="currentColor" fill="none"/><circle cx="16" cy="12" r="3" stroke="currentColor" fill="none"/></svg> Make
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Cómo funciona ======== -->
+    <section id="como">
+      <div class="container">
+        <h2>Cómo trabajamos</h2>
+        <div class="grid grid-3">
+          <div class="card item">
+            <div class="badge">Paso 1</div>
+            <h3>Diagnóstico</h3>
+            <p>Mapeamos procesos, datos y sistemas. Definimos KPI y casos de uso de alto impacto.</p>
+          </div>
+          <div class="card item">
+            <div class="badge">Paso 2</div>
+            <h3>Prototipo</h3>
+            <p>Construimos un MVP funcional en días para validar con usuarios reales.</p>
+          </div>
+          <div class="card item">
+            <div class="badge">Paso 3</div>
+            <h3>Despliegue</h3>
+            <p>Integramos a tu stack, medimos resultados y escalamos con gobierno de datos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Beneficios / Social Proof ======== -->
+    <section>
+      <div class="container">
+        <h2>Resultados que importan</h2>
+        <div class="grid grid-3">
+          <div class="card item" aria-label="Reducción de tiempos">
+            <h3>−38% tiempos operativos</h3>
+            <p class="muted">Automatización de conciliaciones y generación de informes.</p>
+          </div>
+          <div class="card item" aria-label="Más leads">
+            <h3>+2.3x MQLs</h3>
+            <p class="muted">Asistente omnicanal con calificación automática de leads.</p>
+          </div>
+          <div class="card item" aria-label="Ahorro de costos">
+            <h3>−24% costo por ticket</h3>
+            <p class="muted">Resolución automática de FAQs y self-service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Casos de éxito ======== -->
+    <section id="casos">
+      <div class="container">
+        <h2>Casos de éxito</h2>
+        <div class="grid grid-3">
+          <article class="card item">
+            <h3>Retail B2C</h3>
+            <p class="muted">Chatbot de soporte + automatización de devoluciones.</p>
+            <ul class="list">
+              <li><strong>Antes:</strong> 48h TTR</li>
+              <li><strong>Después:</strong> 3.5h TTR (−92%)</li>
+            </ul>
+          </article>
+          <article class="card item">
+            <h3>SaaS B2B</h3>
+            <p class="muted">Agente de ventas + scoring conectado a CRM.</p>
+            <ul class="list">
+              <li><strong>Antes:</strong> 8% conversión demo</li>
+              <li><strong>Después:</strong> 19% (+11pp)</li>
+            </ul>
+          </article>
+          <article class="card item">
+            <h3>Servicios Financieros</h3>
+            <p class="muted">RPA ligera para reportes regulatorios.</p>
+            <ul class="list">
+              <li><strong>Antes:</strong> 10h/semana manual</li>
+              <li><strong>Después:</strong> 1.2h (−88%)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Planes ======== -->
+    <section id="planes">
+      <div class="container">
+        <h2>Planes y paquetes</h2>
+        <div class="plans grid grid-3">
+          <div class="card plan">
+            <h3>Starter</h3>
+            <p class="price">$</p>
+            <p class="muted">Ideal para validar un caso de uso</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>MVP de un agente o flujo</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Integración básica</li>
+            </ul>
+            <a class="btn" href="{{Calendly_URL}}" target="_blank" rel="noopener">Solicitar</a>
+          </div>
+          <div class="card plan highlight">
+            <h3>Growth</h3>
+            <p class="price">$$</p>
+            <p class="muted">Automatización + analítica de resultados</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>2–3 automatizaciones</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Dashboard KPI</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Capacitación</li>
+            </ul>
+            <a class="btn" href="{{Calendly_URL}}" target="_blank" rel="noopener">Hablemos</a>
+          </div>
+          <div class="card plan">
+            <h3>Scale</h3>
+            <p class="price">$$$</p>
+            <p class="muted">Arquitectura de agentes + gobierno</p>
+            <ul class="list">
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Arquitectura multi-agente</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Integración CRM/ERP</li>
+              <li><svg class="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Soporte prioritario</li>
+            </ul>
+            <a class="btn" href="{{Calendly_URL}}" target="_blank" rel="noopener">Agendar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== FAQ ======== -->
+    <section id="faq">
+      <div class="container">
+        <h2>Preguntas frecuentes</h2>
+        <div class="accordion grid">
+          <div class="qa">
+            <button aria-expanded="false" aria-controls="faq1" id="q1">¿Cuánto tiempo toma un MVP?</button>
+            <div id="faq1" class="panel" role="region" aria-labelledby="q1"><div class="item"><p>Entre 7 y 14 días dependiendo del alcance y sistemas a integrar.</p></div></div>
+          </div>
+          <div class="qa">
+            <button aria-expanded="false" aria-controls="faq2" id="q2">¿Qué datos necesitamos?</button>
+            <div id="faq2" class="panel" role="region" aria-labelledby="q2"><div class="item"><p>FAQs, flujos actuales, accesos a herramientas y objetivos/KPI deseados.</p></div></div>
+          </div>
+          <div class="qa">
+            <button aria-expanded="false" aria-controls="faq3" id="q3">¿Cómo manejan la privacidad?</button>
+            <div id="faq3" class="panel" role="region" aria-labelledby="q3"><div class="item"><p>Aislamos entornos, ciframos credenciales y aplicamos gobernanza de datos.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Contacto ======== -->
+    <section id="contacto">
+      <div class="container grid grid-2">
+        <div class="card" style="padding:1rem">
+          <h2>¿Listos para acelerar con IA?</h2>
+          <p class="muted">Cuéntanos sobre tu empresa. Respondemos en &lt; 24h.</p>
+          <form id="leadForm" novalidate aria-describedby="formHint">
+            <div class="field">
+              <label for="nombre">Nombre completo *</label>
+              <input id="nombre" name="nombre" autocomplete="name" required />
+              <div class="error" data-error-for="nombre"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email corporativo *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+              <div class="error" data-error-for="email"></div>
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa *</label>
+              <input id="empresa" name="empresa" autocomplete="organization" required />
+              <div class="error" data-error-for="empresa"></div>
+            </div>
+            <div class="field">
+              <label for="cargo">Cargo</label>
+              <input id="cargo" name="cargo" autocomplete="organization-title" />
+            </div>
+            <div class="field">
+              <label for="tamano">Tamaño de empresa</label>
+              <select id="tamano" name="tamano">
+                <option value="">Selecciona…</option>
+                <option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="necesidad">¿Qué quieres automatizar? *</label>
+              <textarea id="necesidad" name="necesidad" rows="4" required></textarea>
+              <div class="error" data-error-for="necesidad"></div>
+            </div>
+            <p id="formHint" class="hint">Usamos tu información para contactarte sobre este servicio. No compartimos datos con terceros.</p>
+            <button class="btn" type="submit">Enviar</button>
+            <a class="btn secondary" href="{{Calendly_URL}}" target="_blank" rel="noopener">Agendar llamada</a>
+          </form>
+        </div>
+        <div class="card" style="padding:1rem">
+          <h3>Contacto</h3>
+          <ul class="list">
+            <li><strong>Email:</strong> <a href="mailto:{{Email}}">{{Email}}</a></li>
+            <li><strong>LinkedIn:</strong> <a href="{{LinkedIn_URL}}" target="_blank" rel="noopener">{{LinkedIn_URL}}</a></li>
+            <li><strong>Dirección:</strong> {{Dirección}}</li>
+          </ul>
+          <div class="divider"></div>
+          <h3>Compromiso de éxito</h3>
+          <p class="muted">Trabajamos con sprints claros, entregables medibles y soporte cercano de un equipo senior.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======== Footer ======== -->
+  <footer role="contentinfo">
+    <div class="container" style="display:flex; justify-content:space-between; gap:.8rem; flex-wrap:wrap">
+      <p class="tiny">© <span id="year"></span> {{Nombre_Agencia}}. Todos los derechos reservados.</p>
+      <nav aria-label="Legal">
+        <a class="tiny" href="/privacidad">Política de Privacidad</a> ·
+        <a class="tiny" href="/terminos">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ======== Toast ======== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">¡Gracias! Recibimos tu solicitud.</div>
+
+  <!-- ======== Cookies ======== -->
+  <div id="cookies" class="cookies">
+    <div class="container card" style="padding: .8rem 1rem; display:flex; gap:.8rem; align-items:center; justify-content:space-between">
+      <p class="tiny">Usamos cookies para mejorar la experiencia. <a href="/privacidad">Saber más</a></p>
+      <button id="cookiesBtn" class="btn secondary" aria-label="Aceptar cookies">Aceptar</button>
+    </div>
+  </div>
+
+  <script>
+  // ======== Utilidades ========
+  const $ = (s,scope=document)=>scope.querySelector(s);
+  const $$ = (s,scope=document)=>[...scope.querySelectorAll(s)];
+
+  // ======== Tema (persistente) ========
+  (function initTheme(){
+    const saved = localStorage.getItem('theme');
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    if(saved === 'light' || (!saved && prefersLight)) document.documentElement.classList.add('light');
+  })();
+  $('#themeToggle').addEventListener('click', ()=>{
+    document.documentElement.classList.toggle('light');
+    const isLight = document.documentElement.classList.contains('light');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+
+  // ======== Menú móvil ========
+  const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
+  menuBtn.addEventListener('click', ()=>{
+    const open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  $$('#mobileMenu a').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.remove('open')));
+
+  // ======== Smooth scroll ========
+  $$('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const id = a.getAttribute('href');
+      const el = $(id);
+      if(el){
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // ======== FAQ accesible ========
+  $$('.accordion .qa').forEach((qa)=>{
+    const btn = $('button', qa);
+    const panel = $('.panel', qa);
+    btn.addEventListener('click', ()=>{
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  // ======== Formulario (validación + localStorage) ========
+  const leadForm = $('#leadForm');
+  const validators = {
+    nombre: v => v.trim().length >= 3 || 'Ingresa tu nombre',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Email inválido',
+    empresa: v => v.trim().length >= 2 || 'Ingresa el nombre de tu empresa',
+    necesidad: v => v.trim().length >= 10 || 'Cuéntanos brevemente tu necesidad (≥10 caracteres)'
+  };
+  function setError(name, msg){
+    const el = document.querySelector(`[data-error-for="${name}"]`);
+    if(el) el.textContent = msg || '';
+  }
+  leadForm?.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    let ok = true;
+    Object.keys(validators).forEach(name=>{
+      const val = leadForm[name].value || '';
+      const res = validators[name](val);
+      setError(name, res === true ? '' : res);
+      if(res !== true) ok = false;
+    });
+    if(!ok) return;
+
+    const payload = {
+      nombre: leadForm.nombre.value.trim(),
+      email: leadForm.email.value.trim(),
+      empresa: leadForm.empresa.value.trim(),
+      cargo: leadForm.cargo.value.trim(),
+      tamano: leadForm.tamano.value,
+      necesidad: leadForm.necesidad.value.trim(),
+      ts: new Date().toISOString()
+    };
+    // Simulación de envío: guardar en localStorage
+    const key = 'leads_{{Nombre_Agencia}}'; // TODO: reemplazar {{Nombre_Agencia}}
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    list.push(payload);
+    localStorage.setItem(key, JSON.stringify(list));
+    showToast('¡Gracias! Recibimos tu solicitud.');
+    leadForm.reset();
+  });
+
+  // ======== Toast ========
+  function showToast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 3000);
+  }
+
+  // ======== Cookies ========
+  const cookiesKey = 'cookiesAccepted';
+  (function initCookies(){
+    if(localStorage.getItem(cookiesKey) === '1'){
+      $('#cookies').style.display='none';
+    }
+  })();
+  $('#cookiesBtn').addEventListener('click', ()=>{
+    localStorage.setItem(cookiesKey, '1');
+    $('#cookies').style.display='none';
+  });
+
+  // ======== Año footer ========
+  $('#year').textContent = new Date().getFullYear();
+
+  // ======== Accesibilidad: foco al navegar con teclado ========
+  let usingMouse = false;
+  document.addEventListener('mousedown', ()=>{ usingMouse = true; });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Tab'){ usingMouse = false; }});
+  </script>
+
+  <!-- TODOs de personalización:
+    - Reemplaza {{Nombre_Agencia}}, {{Slogan}}, {{WhatsApp_URL}}, {{Calendly_URL}}, {{Email}}, {{Dirección}}, {{LinkedIn_URL}}.
+    - Opcional: agrega tu favicon y logo en <head> y en el header.
+    - Publica en tu hosting. Sin dependencias externas.
+  -->
+</body>
+</html>
